@@ -23,10 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-0n_6&mti4pbxu%34%-blkl%wcf)cm1uofu(d_sbkh^^=-av89p'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = ['blogging-platform-with-comments-fzdb.onrender.com', 'localhost', '127.0.0.1']
 
 # Application definition
 
