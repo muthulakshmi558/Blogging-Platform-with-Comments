@@ -1,0 +1,63 @@
+{% extends "blog/Layout/base.html" %}
+{% block title %}Home - MyBlog{% endblock %}
+{% block content %}
+{% load static %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="fw-bold text-primary">Latest Blogs</h1>
+  <form method="get" class="d-flex">
+    <input type="text" name="query" placeholder="Search..." class="form-control me-2" value="{{ request.GET.query }}">
+    <button class="btn btn-outline-primary">Search</button>
+  </form>
+</div>
+
+<div class="row">
+  {% for post in posts %}
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-lg h-100">
+        {% if post.image %}
+          <img src="{{ post.image.url }}" class="card-img-top" style="height:250px; object-fit:cover;">
+        {% endif %}
+        <div class="card-body">
+          <h3><a href="{% url 'post-detail' post.pk %}" class="text-decoration-none text-dark">{{ post.title }}</a></h3>
+          <p class="text-muted">{{ post.content|truncatechars:150 }}</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <small class="text-secondary">By {{ post.author }} | {{ post.created_at|date:"M d, Y" }}</small>
+            <a href="{% url 'post-detail' post.pk %}" class="btn btn-sm btn-primary">Read More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>No posts available.</p>
+  {% endfor %}
+</div>
+
+<!-- Pagination -->
+<div class="d-flex justify-content-center mt-4">
+  <nav>
+    <ul class="pagination">
+      {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+      {% endif %}
+      <li class="page-item disabled"><a class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</a></li>
+      {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+</div>
+
+<!-- Subscribe -->
+<div class="card mt-5 shadow-lg">
+  <div class="card-body text-center">
+    <h4 class="fw-bold text-primary">📩 Subscribe for Updates</h4>
+        <form method="post" action="{% url 'subscribe' %}" class="d-flex justify-content-center mt-3">
+        {% csrf_token %}
+        <input type="email" name="email" class="form-control w-50 me-2" placeholder="Enter your email" required>
+        <button type="submit" class="btn btn-success">Subscribe</button>
+        </form>
+  </div>
+</div>
+
+{% endblock %}
